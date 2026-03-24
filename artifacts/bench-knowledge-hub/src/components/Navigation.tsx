@@ -46,14 +46,21 @@ export function Navigation() {
       )}
       <header
         className={`fixed left-0 right-0 z-40 transition-all duration-300 ${
-          isScrolled ? "glass-header py-3" : "bg-white py-5 border-b border-transparent"
+          isScrolled ? "bg-white shadow-md py-3" : "bg-white border-b border-gray-100 py-4"
         }`}
-        style={{ top: showBanner ? (isScrolled ? '36px' : '36px') : '0' }}
+        style={{ top: showBanner ? '36px' : '0' }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          <div className="flex items-center gap-2 cursor-pointer" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
-            <div className="text-3xl font-bold tracking-tighter text-secondary">BENCH</div>
-            <div className="h-6 w-px bg-muted-foreground/20 mx-2 hidden sm:block"></div>
+          <div
+            className="flex items-center gap-3 cursor-pointer"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          >
+            <img
+              src={`${import.meta.env.BASE_URL}images/bench-logo.png`}
+              alt="Bench"
+              className="h-8 w-auto object-contain"
+            />
+            <div className="h-5 w-px bg-gray-300 hidden sm:block"></div>
             <div className="text-sm font-medium text-muted-foreground hidden sm:block">
               Bookkeeping & Tax
             </div>
@@ -76,12 +83,7 @@ export function Navigation() {
             ))}
           </nav>
 
-          <button
-            onClick={() => window.open('https://bench.co', '_blank')}
-            className="px-5 py-2 rounded-full font-semibold text-sm bg-primary text-primary-foreground hover:bg-[#F5C518] transition-all shadow-sm hover:shadow-md active:scale-95"
-          >
-            Get Bench
-          </button>
+          <div className="w-[100px]" />
         </div>
       </header>
     </>

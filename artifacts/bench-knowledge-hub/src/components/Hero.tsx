@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Calendar, ArrowDown } from "lucide-react";
+import { Calendar, ArrowDown, ArrowRight } from "lucide-react";
 
 export function Hero() {
   const scrollToContent = (id: string) => {
@@ -47,38 +47,52 @@ export function Hero() {
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-wrap justify-center gap-3"
+          className="flex flex-wrap justify-center gap-3 mb-10"
         >
-          <button 
+          <button
             onClick={() => scrollToContent("section-Legislative & Regulatory Changes")}
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white border border-border text-secondary hover:bg-muted transition-all duration-300 group shadow-sm hover:shadow"
           >
             <span className="font-semibold text-sm">Legislative Changes</span>
             <ArrowDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
           </button>
-          
-          <button 
+
+          <button
             onClick={() => scrollToContent("section-Practical Bookkeeping & Tax Tips")}
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white border border-border text-secondary hover:bg-muted transition-all duration-300 group shadow-sm hover:shadow"
           >
             <span className="font-semibold text-sm">Tax Tips</span>
             <ArrowDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
           </button>
-          
-          <button 
+
+          <button
             onClick={() => scrollToContent("section-AI, Automation & Technology")}
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white border border-border text-secondary hover:bg-muted transition-all duration-300 group shadow-sm hover:shadow"
           >
-            <span className="font-semibold text-sm">Free tools</span>
+            <span className="font-semibold text-sm">Tech & AI Tools</span>
             <ArrowDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
           </button>
-          
-          <button 
+
+          <button
             onClick={() => scrollToContent("toc")}
             className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white border border-border text-secondary hover:bg-muted transition-all duration-300 group shadow-sm hover:shadow"
           >
-            <span className="font-semibold text-sm">FAQs</span>
+            <span className="font-semibold text-sm">All Topics ↓</span>
             <ArrowDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
+          </button>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.45 }}
+        >
+          <button
+            onClick={() => window.open('https://bench.co', '_blank')}
+            className="inline-flex items-center gap-2 px-8 py-4 rounded-lg font-bold text-base bg-secondary text-white hover:bg-secondary/90 transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
+          >
+            Get Bench — Free Trial
+            <ArrowRight className="w-5 h-5" />
           </button>
         </motion.div>
       </div>
