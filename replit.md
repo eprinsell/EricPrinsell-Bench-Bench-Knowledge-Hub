@@ -1,5 +1,19 @@
 # Workspace
 
+## Artifacts
+
+### `artifacts/bench-knowledge-hub` (`@workspace/bench-knowledge-hub`)
+
+React + Vite knowledge hub for "Bench - Bookkeeping and Tax" sister company.
+
+- Matches real Bench website brand: white background, deep navy (#062D60), yolk yellow (#FCD269) accents
+- 25 hot topics for 2026 covering legislative changes, AI/tech, outsourcing, and practical tax tips
+- Features: sticky nav with top announcement banner, hero with quick-jump pills, Table of Contents with search, section labels, topic cards, CTA section, footer
+- Packages: framer-motion, clsx, tailwind-merge
+- Deployed at preview path `/`
+
+# Workspace
+
 ## Overview
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.

@@ -33,7 +33,7 @@ export function BackToTop() {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.5, y: 20 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 p-3 rounded-full bg-card border border-primary/20 text-primary shadow-lg hover:bg-primary hover:text-primary-foreground transition-colors duration-300"
+          className="fixed bottom-8 right-8 z-50 p-3 rounded-full bg-secondary text-white shadow-lg hover:bg-secondary/90 transition-colors duration-300"
           aria-label="Back to top"
         >
           <ArrowUp className="w-6 h-6" />

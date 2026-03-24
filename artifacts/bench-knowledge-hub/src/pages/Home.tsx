@@ -42,9 +42,9 @@ export function Home() {
               if (categoryTopics.length === 0) return null;
 
               return (
-                <section key={category} id={`section-${category}`} className="scroll-mt-28">
-                  <div className="sticky top-20 z-30 bg-background/95 backdrop-blur-md py-4 mb-6 -mx-4 px-4 sm:mx-0 sm:px-0 border-b border-border/50">
-                    <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-bold tracking-wide uppercase">
+                <section key={category} id={`section-${category}`} className="scroll-mt-36">
+                  <div className="sticky top-28 z-30 bg-background/95 backdrop-blur-md py-4 mb-6 -mx-4 px-4 sm:mx-0 sm:px-0 border-b border-border/50">
+                    <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-muted border border-border text-secondary text-sm font-bold tracking-wide uppercase">
                       {category}
                     </span>
                   </div>

@@ -19,20 +19,20 @@ export function TableOfContents({ topics, searchQuery, onSearchChange }: Props) 
   };
 
   return (
-    <div id="toc" className="bg-card border border-border rounded-2xl p-6 sm:p-8 mb-16 scroll-mt-28">
+    <div id="toc" className="bg-card border border-border rounded-2xl p-6 sm:p-8 mb-16 scroll-mt-28 shadow-sm">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 border-b border-border pb-6">
         <div>
-          <h2 className="text-2xl font-bold text-white mb-2">Table of Contents</h2>
-          <p className="text-white/60 text-sm">Quickly jump to any of the 25 topics</p>
+          <h2 className="text-2xl font-bold text-secondary mb-2">Table of Contents</h2>
+          <p className="text-muted-foreground text-sm">Quickly jump to any of the 25 topics</p>
         </div>
         
         <div className="relative w-full md:w-72">
           <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <Search className="h-4 w-4 text-white/40" />
+            <Search className="h-4 w-4 text-muted-foreground" />
           </div>
           <input
             type="text"
-            className="w-full bg-background border-2 border-border text-white placeholder:text-white/40 rounded-xl pl-10 pr-4 py-2.5 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
+            className="w-full bg-white border border-border text-foreground placeholder:text-muted-foreground rounded-xl pl-10 pr-4 py-2.5 focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all"
             placeholder="Search topics..."
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
@@ -45,12 +45,12 @@ export function TableOfContents({ topics, searchQuery, onSearchChange }: Props) 
           <button
             key={topic.id}
             onClick={() => scrollTo(topic.id)}
-            className="text-left text-sm text-white/70 hover:text-primary truncate transition-colors py-1 flex items-center gap-3 group"
+            className="text-left text-sm text-foreground/80 hover:text-secondary truncate transition-colors py-1 flex items-center gap-3 group"
           >
-            <span className="flex-shrink-0 w-6 h-6 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-xs font-bold text-white group-hover:bg-primary/20 group-hover:border-primary/30 group-hover:text-primary transition-colors">
+            <span className="flex-shrink-0 w-6 h-6 rounded-full bg-white border border-secondary flex items-center justify-center text-xs font-bold text-secondary group-hover:bg-secondary group-hover:text-white transition-colors">
               {topic.number}
             </span>
-            <span className="truncate">
+            <span className="truncate group-hover:underline decoration-secondary/30 underline-offset-4">
               {topic.title.replace(`${topic.number}. `, "")}
             </span>
           </button>
@@ -58,7 +58,7 @@ export function TableOfContents({ topics, searchQuery, onSearchChange }: Props) 
       </div>
       
       {topics.length === 0 && (
-        <div className="text-center py-8 text-white/50">
+        <div className="text-center py-8 text-muted-foreground">
           No topics found matching "{searchQuery}"
         </div>
       )}
