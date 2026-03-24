@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --font-sans: 'Inter', sans-serif;
+}
+
+:root {
+  /* Bench Dark Theme */
+  --background: 222 14% 5%; /* #0B0D0F */
+  --foreground: 0 0% 95%;   /* #F2F2F2 */
+  
+  --card: 222 14% 8%;       /* #121418 */
+  --card-foreground: 0 0% 95%;
+  --card-border: 222 14% 15%;
+  
+  --popover: 222 14% 8%;
+  --popover-foreground: 0 0% 95%;
+  
+  --primary: 47 92% 53%;    /* Bench Yellow #F5C518 */
+  --primary-foreground: 222 14% 5%;
+  
+  --secondary: 222 14% 12%; 
+  --secondary-foreground: 0 0% 95%;
+  
+  --muted: 222 14% 15%;
+  --muted-foreground: 0 0% 65%;
+  
+  --accent: 47 92% 53%;
+  --accent-foreground: 222 14% 5%;
+  
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 95%;
+  
+  --border: 222 14% 15%;
+  --input: 222 14% 15%;
+  --ring: 47 92% 53%;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased font-sans selection:bg-primary/30 selection:text-primary;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass-header {
+    @apply bg-background/80 backdrop-blur-lg border-b border-white/5;
+  }
+  
+  .yellow-gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-yellow-200;
+  }
+
+  /* Custom scrollbar for webkit */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground;
+  }
+}

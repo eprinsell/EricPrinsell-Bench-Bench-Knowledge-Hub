@@ -1,0 +1,14 @@
+packages:
+  "framer-motion": "For page transitions, scroll-triggered animations, and reading progress bar"
+  "clsx": "For conditional class name merging"
+  "tailwind-merge": "For merging tailwind classes without conflicts"
+
+images:
+  - path: "artifacts/bench-knowledge-hub/public/images/hero-bg.png"
+    description: "Abstract premium dark background with subtle elegant glowing yellow and gold light leaks and geometric lines, professional finance technology theme"
+    aspect_ratio: "16:9"
+
+notes:
+  - Static frontend application for Bench Knowledge Hub.
+  - Fully responsive, dark mode by default with yellow accents.
+  - No backend integration required.
