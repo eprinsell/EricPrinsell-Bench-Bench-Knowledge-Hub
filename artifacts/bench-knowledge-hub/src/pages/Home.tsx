@@ -4,6 +4,9 @@ import { Navigation } from "@/components/Navigation";
 import { Hero } from "@/components/Hero";
 import { TableOfContents } from "@/components/TableOfContents";
 import { TopicCard } from "@/components/TopicCard";
+import { TaxDeadlines } from "@/components/TaxDeadlines";
+import { TaxFAQ } from "@/components/TaxFAQ";
+import { TaxToolsAndStories } from "@/components/TaxToolsAndStories";
 import { CallToAction } from "@/components/CallToAction";
 import { Footer } from "@/components/Footer";
 import { BackToTop } from "@/components/BackToTop";
@@ -27,6 +30,8 @@ export function Home() {
       <Navigation />
       <main className="flex-grow">
         <Hero />
+
+        <TaxDeadlines />
         
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
           <TableOfContents 
@@ -59,6 +64,9 @@ export function Home() {
             })}
           </div>
         </div>
+
+        <TaxToolsAndStories />
+        <TaxFAQ />
       </main>
       <CallToAction />
       <Footer />

@@ -7,6 +7,13 @@ interface Props {
   onSearchChange: (query: string) => void;
 }
 
+const QUICK_SECTIONS = [
+  { id: "tax-deadlines", label: "2026 Tax Deadlines" },
+  { id: "tools-resources", label: "Free Tools & Resources" },
+  { id: "tax-faq", label: "Tax FAQs" },
+  { id: "customer-stories", label: "Customer Stories" },
+];
+
 export function TableOfContents({ topics, searchQuery, onSearchChange }: Props) {
   const scrollTo = (id: string) => {
     const element = document.getElementById(id);
@@ -20,10 +27,10 @@ export function TableOfContents({ topics, searchQuery, onSearchChange }: Props) 
 
   return (
     <div id="toc" className="bg-card border border-border rounded-2xl p-6 sm:p-8 mb-16 scroll-mt-28 shadow-sm">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 border-b border-border pb-6">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-6 border-b border-border pb-6">
         <div>
           <h2 className="text-2xl font-bold text-secondary mb-2">Table of Contents</h2>
-          <p className="text-muted-foreground text-sm">Quickly jump to any of the 25 topics</p>
+          <p className="text-muted-foreground text-sm">Quickly jump to any of the 25 topics or key sections</p>
         </div>
         
         <div className="relative w-full md:w-72">
@@ -39,6 +46,23 @@ export function TableOfContents({ topics, searchQuery, onSearchChange }: Props) 
           />
         </div>
       </div>
+
+      {!searchQuery && (
+        <div className="mb-6 pb-6 border-b border-border/50">
+          <p className="text-xs font-bold text-muted-foreground uppercase tracking-widest mb-3">Key Sections</p>
+          <div className="flex flex-wrap gap-2">
+            {QUICK_SECTIONS.map((s) => (
+              <button
+                key={s.id}
+                onClick={() => scrollTo(s.id)}
+                className="px-3 py-1.5 rounded-lg bg-secondary/5 border border-secondary/20 text-secondary text-xs font-semibold hover:bg-secondary/10 transition-colors"
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3">
         {topics.map((topic) => (
